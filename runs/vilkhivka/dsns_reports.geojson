@@ -1,0 +1,22 @@
+{
+"type": "FeatureCollection",
+"name": "dsns_reports",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "id": 91198, "accepted": true, "source": "ДСНС України" }, "geometry": { "type": "Point", "coordinates": [ 36.43, 49.98 ] } },
+{ "type": "Feature", "properties": { "id": 90994, "accepted": true, "source": "ДСНС України" }, "geometry": { "type": "Point", "coordinates": [ 36.4637284, 50.0103232 ] } },
+{ "type": "Feature", "properties": { "id": 81190, "accepted": true, "source": "ДСНС України" }, "geometry": { "type": "Point", "coordinates": [ 36.4510794, 50.0234519 ] } },
+{ "type": "Feature", "properties": { "id": 77614, "accepted": true, "source": "ДСНС України" }, "geometry": { "type": "Point", "coordinates": [ 36.504576, 49.945658 ] } },
+{ "type": "Feature", "properties": { "id": 72779, "accepted": true, "source": "ДСНС України" }, "geometry": { "type": "Point", "coordinates": [ 36.490562, 49.933044753436583 ] } },
+{ "type": "Feature", "properties": { "id": 69282, "accepted": true, "source": "ДСНС України" }, "geometry": { "type": "Point", "coordinates": [ 36.502935, 49.942698093410236 ] } },
+{ "type": "Feature", "properties": { "id": 58506, "accepted": true, "source": "ДСНС України" }, "geometry": { "type": "Point", "coordinates": [ 36.541332071289062, 50.005118689905729 ] } },
+{ "type": "Feature", "properties": { "id": 57502, "accepted": true, "source": "ДСНС України" }, "geometry": { "type": "Point", "coordinates": [ 36.428698785827152, 49.938925281633182 ] } },
+{ "type": "Feature", "properties": { "id": 54429, "accepted": true, "source": "ДСНС України" }, "geometry": { "type": "Point", "coordinates": [ 36.512548037109461, 49.958647791130261 ] } },
+{ "type": "Feature", "properties": { "id": 53825, "accepted": true, "source": "ДСНС України" }, "geometry": { "type": "Point", "coordinates": [ 36.438080269718888, 49.982651054778017 ] } },
+{ "type": "Feature", "properties": { "id": 53620, "accepted": true, "source": "ДСНС України" }, "geometry": { "type": "Point", "coordinates": [ 36.513607, 49.987689037513043 ] } },
+{ "type": "Feature", "properties": { "id": 53143, "accepted": true, "source": "ДСНС України" }, "geometry": { "type": "Point", "coordinates": [ 36.444273958638462, 50.027476870389769 ] } },
+{ "type": "Feature", "properties": { "id": 53142, "accepted": true, "source": "ДСНС України" }, "geometry": { "type": "Point", "coordinates": [ 36.445990567169282, 50.027123979173524 ] } },
+{ "type": "Feature", "properties": { "id": 53140, "accepted": true, "source": "ДСНС України" }, "geometry": { "type": "Point", "coordinates": [ 36.445578580912368, 50.026726970511213 ] } },
+{ "type": "Feature", "properties": { "id": 48028, "accepted": true, "source": "ДСНС України" }, "geometry": { "type": "Point", "coordinates": [ 36.456772283119072, 49.995993116711446 ] } }
+]
+}

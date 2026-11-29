@@ -1,0 +1,30 @@
+{
+  "aoi": "verbivka",
+  "cropland_share": 0.381,
+  "zones": 8,
+  "patches": 223,
+  "alerts": 39,
+  "alerts_before_incident": 11,
+  "alerts_s1_confirmed": 21,
+  "alerts_idle_land": 13,
+  "by_window": {
+    "2025-09-01..2025-09-20": {
+      "s2_valid_share": 0.99,
+      "patches": 130,
+      "alerts": 25,
+      "alert_ha": 323.09999999999997
+    },
+    "2025-09-20..2025-10-07": {
+      "s2_valid_share": 0.99,
+      "patches": 64,
+      "alerts": 11,
+      "alert_ha": 133.60000000000002
+    },
+    "2025-10-07..2025-10-31": {
+      "s2_valid_share": 0.99,
+      "patches": 29,
+      "alerts": 3,
+      "alert_ha": 13.6
+    }
+  }
+}

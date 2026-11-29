@@ -1,0 +1,174 @@
+{
+  "windows": [
+    [
+      "2025-09-01",
+      "2025-09-20"
+    ],
+    [
+      "2025-09-20",
+      "2025-10-10"
+    ]
+  ],
+  "zones": 276,
+  "zones_total": 706,
+  "zones_total_km2": 565.9,
+  "zone_km2": 250.3,
+  "crop_ha": 7236.2,
+  "worked_ha": 575.0,
+  "zones_with_work": 76,
+  "by_oblast": [
+    {
+      "oblast": "Kharkiv Oblast",
+      "zones": 245,
+      "zone_ha": 22186.5,
+      "crop_ha": 6846.6,
+      "worked_ha": 565.5,
+      "zones_with_work": 74
+    },
+    {
+      "oblast": "Zaporizhia Oblast",
+      "zones": 31,
+      "zone_ha": 2846.9,
+      "crop_ha": 389.6,
+      "worked_ha": 9.5,
+      "zones_with_work": 2
+    }
+  ],
+  "top": [
+    {
+      "zone_id": "UA0681",
+      "oblast": "Kharkiv Oblast",
+      "area_ha": 76.5,
+      "crop_ha": 75.2,
+      "worked_ha": 38.9,
+      "lat": 49.2763,
+      "lon": 37.333
+    },
+    {
+      "zone_id": "UA0469",
+      "oblast": "Kharkiv Oblast",
+      "area_ha": 76.5,
+      "crop_ha": 62.2,
+      "worked_ha": 34.6,
+      "lat": 50.0424,
+      "lon": 36.7408
+    },
+    {
+      "zone_id": "UA0693",
+      "oblast": "Kharkiv Oblast",
+      "area_ha": 76.5,
+      "crop_ha": 71.8,
+      "worked_ha": 33.2,
+      "lat": 49.4359,
+      "lon": 37.2296
+    },
+    {
+      "zone_id": "UA0420",
+      "oblast": "Kharkiv Oblast",
+      "area_ha": 135.7,
+      "crop_ha": 129.6,
+      "worked_ha": 31.5,
+      "lat": 49.9813,
+      "lon": 36.434
+    },
+    {
+      "zone_id": "UA0587",
+      "oblast": "Kharkiv Oblast",
+      "area_ha": 76.5,
+      "crop_ha": 43.6,
+      "worked_ha": 25.3,
+      "lat": 49.36,
+      "lon": 36.93
+    },
+    {
+      "zone_id": "UA0300",
+      "oblast": "Kharkiv Oblast",
+      "area_ha": 76.5,
+      "crop_ha": 52.0,
+      "worked_ha": 25.0,
+      "lat": 50.0855,
+      "lon": 35.7113
+    },
+    {
+      "zone_id": "UA0602",
+      "oblast": "Kharkiv Oblast",
+      "area_ha": 76.5,
+      "crop_ha": 66.2,
+      "worked_ha": 24.4,
+      "lat": 49.5154,
+      "lon": 36.9287
+    },
+    {
+      "zone_id": "UA0606",
+      "oblast": "Kharkiv Oblast",
+      "area_ha": 76.5,
+      "crop_ha": 44.1,
+      "worked_ha": 22.2,
+      "lat": 49.5647,
+      "lon": 36.922
+    },
+    {
+      "zone_id": "UA0310",
+      "oblast": "Kharkiv Oblast",
+      "area_ha": 76.5,
+      "crop_ha": 67.9,
+      "worked_ha": 18.7,
+      "lat": 50.1348,
+      "lon": 35.6898
+    },
+    {
+      "zone_id": "UA0576",
+      "oblast": "Kharkiv Oblast",
+      "area_ha": 102.8,
+      "crop_ha": 85.3,
+      "worked_ha": 16.0,
+      "lat": 49.1906,
+      "lon": 36.8926
+    },
+    {
+      "zone_id": "UA0465",
+      "oblast": "Kharkiv Oblast",
+      "area_ha": 76.5,
+      "crop_ha": 53.4,
+      "worked_ha": 15.3,
+      "lat": 50.0095,
+      "lon": 36.7006
+    },
+    {
+      "zone_id": "UA0545",
+      "oblast": "Kharkiv Oblast",
+      "area_ha": 76.5,
+      "crop_ha": 40.4,
+      "worked_ha": 14.9,
+      "lat": 49.9503,
+      "lon": 36.9797
+    },
+    {
+      "zone_id": "UA0619",
+      "oblast": "Kharkiv Oblast",
+      "area_ha": 300.7,
+      "crop_ha": 169.4,
+      "worked_ha": 12.4,
+      "lat": 49.7183,
+      "lon": 36.9262
+    },
+    {
+      "zone_id": "UA0253",
+      "oblast": "Kharkiv Oblast",
+      "area_ha": 76.5,
+      "crop_ha": 69.4,
+      "worked_ha": 11.8,
+      "lat": 50.0792,
+      "lon": 35.5435
+    },
+    {
+      "zone_id": "UA0654",
+      "oblast": "Kharkiv Oblast",
+      "area_ha": 76.5,
+      "crop_ha": 32.6,
+      "worked_ha": 11.0,
+      "lat": 49.1122,
+      "lon": 37.0052
+    }
+  ]
+}

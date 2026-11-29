@@ -1,0 +1,24 @@
+{
+  "id": "vilkhivka",
+  "title": "Вільхівка, Вільхівська громада",
+  "oblast": "Харківська область",
+  "bbox": [36.42, 49.93, 36.61, 50.04],
+  "windows": [
+    ["2025-08-01", "2025-08-31"],
+    ["2025-09-01", "2025-09-25"],
+    ["2025-09-25", "2025-10-22"],
+    ["2025-10-22", "2025-11-15"]
+  ],
+  "history_years": [2022, 2023, 2024],
+  "base": {"name": "ДСНС, Харків (approx.)", "lat": 49.9935, "lon": 36.2304},
+  "incidents": [
+    {
+      "date": "2025-10-22",
+      "lat": 49.98745,
+      "lon": 36.51375,
+      "text": "Трактор підірвався на ВНП, тракторист 66 р. поранений (Вільхівська громада, Харківський р-н)",
+      "source": "https://www.ukrinform.ua/rubric-regions/3844390-na-harkivsini-traktor-pidirvavsa-na-mini-postrazdav-colovik.html",
+      "location_precision": "village centre; exact field not published"
+    }
+  ]
+}

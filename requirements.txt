@@ -1,0 +1,17 @@
+affine==3.0.1
+folium==1.0.0
+geopandas==1.2.0
+matplotlib==3.11.2
+netCDF4==1.7.5.1.post1
+numpy==2.5.5
+openeo==0.54.0
+pandas==2.3.3
+pyproj==3.8.0
+rasterio==1.5.2
+remotezip==0.12.6
+requests==2.34.2
+scipy==1.18.1
+shapely==2.2.0
+streamlit==1.67.0
+streamlit-folium==0.28.1
+xarray==2026.9.0

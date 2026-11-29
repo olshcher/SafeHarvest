@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeHarvest PoC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>/*__LEAFLET_CSS__*/</style>
+<style>
+/* VOICE: field report for ДСНС and a jury: calm, factual, the finding first.
+   IDEA: a land survey sheet: one satellite map of the community with hazard zones, worked fields and the team route.
+   PICTURE: our own Sentinel-2 NDVI image as the map ground; alerts drawn on it as hazard-orange fields.
+   COLOUR and TYPE: deep field green band, white paper, hazard orange accent; Inter Tight titles, Inter text.
+   LAYOUT: finding + figures in the band, map left with alert panel right, then comparison, method, limits, sources. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1512);--ink:light-dark(#16201a,#e6ece7);--mute:light-dark(#5b6a60,#9aab9f);
+--rule:light-dark(#dfe5e0,#26332b);--band:#173826;--bandink:#eef5ef;--accent:#e8590c;--warn:light-dark(#fff3e6,#2a1d12);--card:light-dark(#f5f7f5,#151d18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.2vw,48px);max-width:22ch}h2{font-size:26px;margin-bottom:12px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:var(--bandink)}
+header p{color:#c3d6c8;max-width:70ch;margin:14px 0 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tabs button,.seg button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;cursor:pointer}
+.tabs button{background:transparent;color:var(--bandink);border:1px solid #4d7a5e}
+.tabs button[aria-pressed=true]{background:var(--bandink);color:var(--band);border-color:var(--bandink)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:26px}
+.fig b{display:block;font:700 clamp(26px,3.4vw,40px)/1 "Inter Tight",sans-serif}
+.fig span{color:#c3d6c8;font-size:14px}
+main{padding-top:24px}
+.grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:22px}
+#map{height:620px;border-radius:8px;background:#e8e4da;border:1px solid var(--rule)}
+.leaflet-container{font:13px Inter,sans-serif}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:var(--card);color:var(--ink);border:1px solid var(--rule);font-size:14px;padding:0 12px}
+.seg button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+label{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px;min-height:44px}
+input[type=range]{width:120px;accent-color:var(--accent)}input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.warn{background:var(--warn);border-left:4px solid var(--accent);padding:10px 14px;border-radius:4px;margin-bottom:12px;font-size:15px}
+.list{max-height:260px;overflow:auto;border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--rule);cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-top:0;color:var(--ink);font:inherit;text-align:left;min-height:44px}
+.row[aria-selected=true]{background:var(--card)}
+.risk{font:700 18px "Inter Tight",sans-serif;text-align:right}
+.bar{height:6px;background:var(--rule);border-radius:3px;margin-top:4px}.bar i{display:block;height:100%;border-radius:3px}
+.tag{font-size:12px;color:var(--mute);white-space:nowrap}
+.detail{margin-top:14px;background:var(--card);border-radius:8px;padding:14px 16px}
+.detail h3{font-size:20px;margin-bottom:6px}.detail p{margin:6px 0}
+textarea{width:100%;font:15px/1.45 Inter,sans-serif;min-height:110px;border:1px solid var(--rule);border-radius:6px;padding:8px;background:var(--bg);color:var(--ink)}
+.copy{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:0;background:var(--accent);color:#fff;cursor:pointer;margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:left}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+ul{padding-left:20px;margin:0}li{margin:6px 0}a{color:inherit}
+.small{font-size:13px;color:var(--mute)}
+footer{border-top:1px solid var(--rule)}
+@media(max-width:900px){.grid,.cols{grid-template-columns:minmax(0,1fr)}#map{height:460px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Field work on mined land was visible from space weeks before both tractor blasts</h1>
+  <p>SafeHarvest replays Sentinel-2 and Sentinel-1 over two Kharkiv communities where tractors hit explosives in October 2025. It finds cropland that was ploughed or bared inside DSNS hazard zones, scores the risk, explains why, and routes the pyrotechnic team to the field edge.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Community"></div>
+  <div class="figs" id="figs"></div>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <div class="ctrl">
+    <div class="seg" id="wins" role="group" aria-label="Detection window"></div>
+    <label>Min risk <input type="range" id="minrisk" min="0" max="100" step="5" value="40"><span id="mrv">40</span></label>
+    <label><input type="checkbox" id="s1only"> Sentinel-1 confirmed</label>
+    <label><input type="checkbox" id="idleonly"> Idle 2022–24</label>
+  </div>
+  <div id="warn"></div>
+  <div class="grid">
+    <div>
+      <div id="map" role="img" aria-label="Map of hazard zones, field work and routes"></div>
+      <div class="legend">
+        <span><i style="background:#c92a2a"></i>Alert, risk ≥ 70</span><span><i style="background:#f76707"></i>55–69</span><span><i style="background:#fab005"></i>&lt; 55</span>
+        <span><i style="background:#8d978f"></i>Field work outside zones</span><span><i style="border:2px dashed #e8590c"></i>DSNS hazard zone</span>
+        <span><i style="background:#1c7ed6"></i>Route</span><span><i style="background:#111;border-radius:50%"></i>Incident</span>
+      </div>
+      <p class="small" id="basenote"></p>
+    </div>
+    <div>
+      <h2 id="listtitle">Alerts</h2>
+      <div class="list" id="list" role="listbox" aria-label="Alerts"></div>
+      <div id="detail"></div>
+    </div>
+  </div>
+</div></main>
+
+<section class="band" id="ua" style="padding-top:0" hidden><div class="wrap">
+  <h2 id="uatitle">Across Ukraine</h2>
+  <p id="ualead" style="max-width:75ch;margin:0 0 16px"></p>
+  <div class="grid">
+    <div><div id="uamap" style="height:520px;border-radius:8px;background:#e8e4da;border:1px solid var(--rule)" role="img" aria-label="Map of Ukraine with DSNS hazard zones sized by field work"></div>
+      <p class="small">Each dot is a public DSNS hazard zone; dot size and colour show cropland newly worked inside it. Screening layer: Sentinel-2 and ESA WorldCover only, no radar or history check.</p></div>
+    <div><table class="stack"><thead><tr><th>Oblast</th><th class="n">Zones</th><th class="n">With work</th><th class="n">Worked</th></tr></thead><tbody id="uatab"></tbody></table></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Both cases, same thresholds</h2>
+  <table class="stack"><thead><tr><th>Community</th><th>Incident</th><th class="n">Alerts in zones</th><th class="n">Before incident</th><th class="n">Area before</th><th class="n">S1-confirmed</th><th class="n">On idle land</th></tr></thead><tbody id="cmp"></tbody></table>
+  <p class="small">Thresholds were set on Вербівка and re-used unchanged on Вільхівка.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+  <div><h2>How it works</h2><ul>
+    <li><b>Field work</b>: Sentinel-2 NDVI drops by 0.15 or more and the bare-soil index rises by 0.08 or more between windows, on ESA WorldCereal cropland, patches of at least 1 ha.</li>
+    <li><b>Sentinel-1 check</b>: VH backscatter falls 1 dB or more below the area's cropland: vegetation removed or soil disturbed. Radar sees through cloud.</li>
+    <li><b>Novelty</b>: years of 2022–2024 with no bare-soil month (May–Sep): the field was idle, so people are returning to land nobody has worked since the war.</li>
+    <li><b>Risk</b> = 100 × zone weight × (0.35 + 0.20·size + 0.25·Sentinel-1 + 0.20·idle years/3).</li>
+    <li><b>Route</b>: OpenStreetMap road route from the DSNS base to the nearest road at the field, never into the zone.</li>
+  </ul></div>
+  <div><h2>Limits of this proof of concept</h2><ul>
+    <li>Hazard zones are public DSNS report points buffered 250–500 m. The official IMSMA polygons are not public; production needs a data agreement with ДСНС / НАЦ ПМД.</li>
+    <li>Incident positions are village centres from news reports. The exact field is not published, so this shows field work in hazard zones before each blast, not the very field.</li>
+    <li>Historical replay with 2–4 week windows; a weekly live run is the next step.</li>
+    <li>Detection needs cloud-free Sentinel-2; late-autumn windows can be blind and are flagged. Sentinel-1-only detection comes next.</li>
+    <li>DSNS base positions are approximate. Galileo OSNMA (authenticated positioning for teams in spoofing zones) is in the target design, not in this PoC.</li>
+  </ul></div>
+</div></section>
+
+<footer class="band"><div class="wrap small" id="sources">
+  Data: Copernicus Sentinel-1 and Sentinel-2 via Copernicus Data Space Ecosystem (openEO) · ESA WorldCereal 2021 ·
+  <a href="https://mine.dsns.gov.ua">ДСНС України, mine.dsns.gov.ua</a> · © OpenStreetMap contributors, routing by OSRM.
+  Incident reports: <span id="srcs"></span>. Proof of concept on historical data, not for field use.
+</div></footer>
+
+<script>
+{
+const DATA = /*__DATA__*/null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtWin = w => w.replace("..", " – ");
+const color = r => r >= 70 ? "#c92a2a" : r >= 55 ? "#f76707" : "#fab005";
+const S = {aoi: null, win: null, sel: null};
+let map = null, layers = [];
+
+function current() { return DATA.aois.find(a => a.id === S.aoi) || DATA.aois[0]; }
+
+function figs(a) {
+  const s = a.summary, w = s.by_window[a.pre[0]] || {};
+  const inc = a.incidents[0];
+  $("figs").innerHTML = [
+    [w.alerts ?? 0, `alerts in hazard zones in the ${esc(fmtWin(a.pre[0] || ""))} window`],
+    [`${Math.round(w.alert_ha ?? 0)} ha`, `of cropland worked in zones before the ${esc(inc ? inc.date : "")} blast`],
+    [s.alerts_s1_confirmed + " / " + s.alerts, "alerts confirmed by Sentinel-1 radar"],
+    [s.alerts_idle_land, "alerts on fields idle in 2022–2024"]
+  ].map(([b, t]) => `<div class="fig"><b>${esc(b)}</b><span>${t}</span></div>`).join("");
+}
+
+function filtered(a) {
+  const mr = +$("minrisk").value, s1 = $("s1only").checked, idle = $("idleonly").checked;
+  return a.alerts.filter(x => x.window === S.win && x.risk >= mr && (!s1 || x.s1_confirmed) && (!idle || x.idle_years > 0))
+                 .sort((p, q) => q.risk - p.risk);
+}
+
+function drawMap(a, list) {
+  layers.forEach(l => l.remove()); layers = [];
+  const [w, s, e, n] = a.bbox, bounds = [[s, w], [n, e]];
+  if (!map) { map = L.map("map", {zoomSnap: 0.25, attributionControl: true}); }
+  if (S._fitFor !== a.id) { map.fitBounds(bounds); S._fitFor = a.id; }
+  map.attributionControl.setPrefix("").addAttribution("Sentinel-2 NDVI (Copernicus) · ДСНС · © OSM");
+  const add = l => { l.addTo(map); layers.push(l); return l; };
+  add(L.imageOverlay(a.basemap, bounds, {opacity: 0.95}));
+  add(L.geoJSON(a.zones, {style: {color: "#e8590c", weight: 1.5, dashArray: "4", fillOpacity: 0.1}}));
+  const ids = new Set(list.map(x => x.patch_id));
+  add(L.geoJSON(a.patches, {
+    filter: f => f.properties.window === S.win && (!f.properties.in_hazard || ids.has(f.properties.patch_id)),
+    style: f => f.properties.in_hazard
+      ? {color: color(f.properties.risk), weight: f.properties.patch_id === S.sel ? 3 : 1.5, fillOpacity: 0.75}
+      : {color: "#8d978f", weight: 0.5, fillOpacity: 0.45},
+    onEachFeature: (f, l) => { if (f.properties.in_hazard) l.on("click", () => select(f.properties.patch_id)); }
+  }));
+  const r = a.routes.features.filter(f => f.properties.patch_id === S.sel);
+  if (r.length) add(L.geoJSON({type: "FeatureCollection", features: r}, {style: {color: "#1c7ed6", weight: 5, opacity: 0.9}}));
+  add(L.circleMarker([a.base.lat, a.base.lon], {radius: 8, color: "#fff", weight: 2, fillColor: "#1c7ed6", fillOpacity: 1})
+      .bindTooltip(esc(a.base.name)));
+  a.incidents.forEach(i => add(L.circleMarker([i.lat, i.lon], {radius: 8, color: "#fff", weight: 2, fillColor: "#111", fillOpacity: 1})
+      .bindTooltip(`${esc(i.date)}: ${esc(i.text)}<br><span style="opacity:.7">${esc(i.location_precision)}</span>`)));
+  $("basenote").textContent = `Map ground: Sentinel-2 NDVI median ${fmtWin(a.basemap_window)} (dark green = dense vegetation, pale = bare soil). The route may run past the image edge.`;
+}
+
+function render() {
+  const a = current();
+  if (!a.windows.includes(S.win)) S.win = a.pre[0] || a.windows[a.windows.length - 1];
+  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === a.id));
+  $("wins").innerHTML = a.windows.map(w => `<button data-w="${esc(w)}" aria-pressed="${w === S.win}">${esc(fmtWin(w))}${a.pre.includes(w) ? " · before blast" : ""}</button>`).join("");
+  figs(a);
+  const cov = (a.summary.by_window[S.win] || {}).s2_valid_share ?? 1;
+  $("warn").innerHTML = cov < 0.6 ? `<div class="warn">Only ${Math.round(cov * 100)}% of the area has cloud-free Sentinel-2 data in this window. No alerts here does not mean no field work.</div>` : "";
+  const list = filtered(a);
+  if (!list.some(x => x.patch_id === S.sel)) S.sel = list.length ? list[0].patch_id : null;
+  $("listtitle").textContent = `${list.length} alert${list.length === 1 ? "" : "s"} · ${a.title}`;
+  $("list").innerHTML = list.length ? list.map(x => `<button class="row" role="option" data-id="${x.patch_id}" aria-selected="${x.patch_id === S.sel}">
+      <span class="risk">${x.risk}</span>
+      <span>${esc(x.area_ha)} ha · zone ${esc(x.zone_id)}<div class="bar"><i style="width:${x.risk}%;background:${color(x.risk)}"></i></div></span>
+      <span class="tag">${x.s1_confirmed ? "S1 ✓" : "S1 –"}${x.idle_years ? " · idle " + x.idle_years + "y" : ""}</span></button>`).join("")
+    : `<p class="small" style="padding:10px 0">No alerts match these filters.</p>`;
+  const x = list.find(v => v.patch_id === S.sel);
+  if (x) {
+    const msg = `⚠️ SafeHarvest: на полі біля ${x.lat.toFixed(4)}, ${x.lon.toFixed(4)} супутник виявив польові роботи (${fmtWin(S.win)}, ${x.area_ha} га) у потенційно небезпечній зоні ДСНС. Не заходьте на поле до обстеження піротехніками. Екстрений номер: 101.`;
+    $("detail").innerHTML = `<div class="detail"><h3>Alert #${x.patch_id} · risk ${x.risk}/100</h3>
+      <p>${esc(x.reason)}</p>
+      ${x.route_km != null ? `<p><b>Route for the pyrotechnic team:</b> ${esc(x.route_km)} km, about ${esc(x.eta_min)} min from ${esc(a.base.name)}, ending at the nearest road.</p>` : ""}
+      <p class="small">Field centre ${x.lat}, ${x.lon}</p>
+      <label for="msg" style="min-height:0;margin-top:8px">Alert text for the community and ДСНС</label>
+      <textarea id="msg" readonly>${esc(msg)}</textarea>
+      <button class="copy" id="copy">Copy alert text</button> <span class="small" id="copied"></span></div>`;
+  } else $("detail").innerHTML = "";
+  drawMap(a, list);
+}
+
+function select(id) { S.sel = id; render(); }
+
+$("tabs").innerHTML = DATA.aois.map(a => `<button data-id="${esc(a.id)}">${esc(a.title)}</button>`).join("");
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) location.hash = b.dataset.id; });
+$("wins").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { S.win = b.dataset.w; S.sel = null; render(); } });
+$("list").addEventListener("click", e => { const b = e.target.closest(".row"); if (b) select(+b.dataset.id); });
+$("detail").addEventListener("click", async e => {
+  if (e.target.id !== "copy") return;
+  try { await navigator.clipboard.writeText($("msg").value); $("copied").textContent = "Copied"; }
+  catch { $("msg").select(); $("copied").textContent = "Select and copy with Ctrl+C"; }
+});
+["minrisk", "s1only", "idleonly"].forEach(id => $(id).addEventListener("input", () => { $("mrv").textContent = $("minrisk").value; render(); }));
+$("cmp").innerHTML = DATA.aois.map(a => { const s = a.summary, w = s.by_window[a.pre[0]] || {}, i = a.incidents[0] || {};
+  return `<tr><td>${esc(a.title)}</td><td>${esc(i.date)}</td><td class="n">${s.alerts}</td><td class="n">${w.alerts ?? 0}</td><td class="n">${Math.round(w.alert_ha ?? 0)} ha</td><td class="n">${s.alerts_s1_confirmed}</td><td class="n">${s.alerts_idle_land}</td></tr>`; }).join("");
+$("srcs").innerHTML = DATA.aois.flatMap(a => a.incidents.map(i => `<a href="${esc(i.source)}">${esc(a.title.split(",")[0])} ${esc(i.date)}</a>`)).join(" · ");
+if (DATA.ukraine) {
+  const U = DATA.ukraine, s = U.summary;
+  $("ua").hidden = false;
+  $("ualead").textContent = `Field work between ${fmtWin(s.windows[0].join(".."))} and ${fmtWin(s.windows[1].join(".."))} inside ${s.zones} of ${s.zones_total} public DSNS hazard zones processed so far (${s.zone_km2} of ${s.zones_total_km2} km², densest clusters first): ${s.zones_with_work} zones with at least 1 ha of newly worked cropland, ${Math.round(s.worked_ha)} ha in total. These are the places to run the full check first. The rest of the country is queued: the free Copernicus tier runs one request at a time.`;
+  $("uatab").innerHTML = s.by_oblast.filter(o => o.zones_with_work > 0).slice(0, 12).map(o =>
+    `<tr><td>${esc(o.oblast)}</td><td class="n">${o.zones}</td><td class="n">${o.zones_with_work}</td><td class="n">${Math.round(o.worked_ha)} ha</td></tr>`).join("");
+  const um = L.map("uamap", {zoomSnap: 0.25, attributionControl: true}).fitBounds([[44.3, 22.1], [52.4, 40.3]]);
+  um.attributionControl.setPrefix("").addAttribution("ДСНС · geoBoundaries · Sentinel-2 (Copernicus)");
+  L.geoJSON(U.oblasts, {style: {color: "#7d8b81", weight: 1, fillColor: "#f1efe8", fillOpacity: 1}}).addTo(um);
+  U.zones.slice().sort((p, q) => p.w - q.w).forEach(z => L.circleMarker([z.lat, z.lon], {
+      radius: z.w >= 1 ? Math.min(14, 3 + Math.sqrt(z.w) * 1.6) : 2.5, weight: z.w >= 1 ? 1 : 0, color: "#5c1a00",
+      fillColor: z.w >= 10 ? "#c92a2a" : z.w >= 1 ? "#f76707" : "#8d978f", fillOpacity: z.w >= 1 ? 0.85 : 0.6})
+    .bindTooltip(`${esc(z.o)} · zone ${esc(z.id)}<br>${z.w} ha newly worked of ${z.c} ha cropland (${z.a} ha zone)`).addTo(um));
+}
+const route = () => { const h = location.hash.slice(1); S.aoi = DATA.aois.some(a => a.id === h) ? h : DATA.aois[0].id; S.sel = null; S.win = null; render(); };
+window.addEventListener("hashchange", route);
+route();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "aoi": "vilkhivka",
+  "cropland_share": 0.642,
+  "zones": 10,
+  "patches": 276,
+  "alerts": 26,
+  "alerts_before_incident": 6,
+  "alerts_s1_confirmed": 9,
+  "alerts_idle_land": 12,
+  "by_window": {
+    "2025-09-01..2025-09-25": {
+      "s2_valid_share": 1.0,
+      "patches": 191,
+      "alerts": 20,
+      "alert_ha": 638.9999999999999
+    },
+    "2025-09-25..2025-10-22": {
+      "s2_valid_share": 1.0,
+      "patches": 85,
+      "alerts": 6,
+      "alert_ha": 139.70000000000002
+    },
+    "2025-10-22..2025-11-15": {
+      "s2_valid_share": 0.15,
+      "patches": 0,
+      "alerts": 0,
+      "alert_ha": 0.0
+    }
+  }
+}
